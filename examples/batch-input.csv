@@ -1,0 +1,7 @@
+template,photo,title,variant,price,options,description,output_name
+B,photos/nasi-goreng-babi.jpg,NASI GORENG,Babi Krispi,,Pilih Sambal: Sambal Embe / Sambal Matah,,nasi-goreng-babi-krispi
+D,photos/nasi-goreng-ayam.jpg,NASI GORENG,Ayam Geprek,,,,nasi-goreng-ayam-geprek
+C,photos/es-segar-selaras.jpg,Es Segar Selaras,,19,,Sensasi menyegarkan perpaduan bahan tradisional dari asam jawa gula aren timun serut,es-segar-selaras
+F,photos/nangka-goreng.jpg,Kebutuhan Dasar Manusia:,,,,1. Oksigen 2. Air 3. Nangka Goreng + Saus Pandan,nangka-goreng
+A,photos/hero-dish.jpg,,,,,Nasi Goreng Babi Krispi ala Little Grass hadir kembali Siapa yang kangen? sini sini..,comeback-hero
+E,photos/indomie-balung.jpg,INDOMIE KUAH BALUNG BABI,,,,,indomie-kuah-balung-babi
