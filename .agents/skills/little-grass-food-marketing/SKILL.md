@@ -58,6 +58,32 @@ description: Mass-produce Little Grass style 4:5 restaurant marketing posters fr
 - Export and check the first three generated posters against the QA list below before generating or exporting the rest of the batch.
 - Record each finished batch with date, template letter, dish slug and Canva design link or exported filename, so a later revision starts from the same master instead of a copy of a copy.
 
+## Guide first-time setup and Canva sign-in
+
+- Run this onboarding the first time the skill is used, and again whenever Canva tools are missing or a Canva call fails with an authorization error. Guide one step at a time and wait for the user to confirm each step before moving on.
+- First check whether Canva tools are already available in this Codex session by searching or listing the user's Canva designs. When that succeeds, skip setup and go straight to the task.
+- When Canva tools are missing, offer the two setup routes and recommend the direct MCP route for the full tool set. Explain that the plugin route bundles Canva instructions but may expose fewer tools.
+- Route A, direct MCP server. Ask the user to run these commands in a terminal, finish the Canva sign-in in the browser, restart Codex, and reply when done.
+
+```bash
+codex mcp add canva --url https://mcp.canva.com/mcp
+codex mcp login canva
+```
+
+- Route B, Canva plugin for Codex. Ask the user to run these commands, finish the Canva sign-in, restart Codex, and reply when done.
+
+```bash
+codex plugin marketplace add canva-sdks/canva-skills
+codex plugin add canva@canva-skills
+codex mcp login canva
+```
+
+- Never ask the user for a Canva password, token or verification code in chat. Sign-in happens only in the browser window Codex opens.
+- After the user replies, verify the connection yourself by listing or searching their Canva designs, and report what you found, such as the design names, before editing anything. A finished sign-in alone does not prove the tools work.
+- When verification fails, walk the fixes in order. Sign in again with `codex mcp login canva`, restart Codex so new tools load, confirm the browser signed in to the Canva account that owns the designs, and check the plan when brand templates, autofill or resizing are involved.
+- When the user is signed in to the wrong Canva account, stop and have them sign in again with the right account instead of editing whatever designs are visible.
+- Once verified, remember the setup is done for this workspace and do not repeat onboarding unless a later Canva call fails authorization.
+
 ## Edit directly in Canva from Codex
 
 - Treat Canva editing as a core job of this skill, not an optional extra. When the user asks to change a poster, go into Canva and edit the design instead of only returning copy, a CSV or a generated image.

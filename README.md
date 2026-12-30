@@ -32,7 +32,7 @@ codex mcp add canva --url https://mcp.canva.com/mcp
 codex mcp login canva
 ```
 
-Finish the Canva sign-in in the browser, restart Codex, and verify by asking Codex to list your Canva designs. This repository also ships `.codex/config.toml` with the same server entry for trusted project setups.
+Finish the Canva sign-in in the browser, restart Codex, and verify by asking Codex to list your Canva designs. This repository also ships `.codex/config.toml` with the same server entry for trusted project setups. If you skip this, the skill guides you through sign-in on first use, including the alternative Canva plugin route (`codex plugin marketplace add canva-sdks/canva-skills`, then `codex plugin add canva@canva-skills`, then `codex mcp login canva`).
 
 Then ask for edits in plain language:
 
@@ -68,4 +68,4 @@ Do not regenerate the whole poster with AI. Cut out the real dish photo, composi
 - High resolution dish photos before cutout
 - The six reference JPGs uploaded into `.agents/skills/little-grass-food-marketing/references/`
 
-See `docs/canva-setup.md` for the Canva workflow and `docs/使用說明.md` for the Chinese guide.
+See `docs/canva-setup.md` for the Canva workflow, `docs/codex-test-checklist.md` to verify the whole setup on your own Codex, and `docs/使用說明.md` for the Chinese guide.
