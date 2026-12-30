@@ -58,6 +58,28 @@ description: Mass-produce Little Grass style 4:5 restaurant marketing posters fr
 - Export and check the first three generated posters against the QA list below before generating or exporting the rest of the batch.
 - Record each finished batch with date, template letter, dish slug and Canva design link or exported filename, so a later revision starts from the same master instead of a copy of a copy.
 
+## Edit directly in Canva from Codex
+
+- Treat Canva editing as a core job of this skill, not an optional extra. When the user asks to change a poster, go into Canva and edit the design instead of only returning copy, a CSV or a generated image.
+- Check the Canva MCP connection before promising any edit. The server is `https://mcp.canva.com/mcp`. When it is missing, give the user these setup commands, ask them to finish the Canva sign-in, and stop before claiming the design was touched.
+
+```bash
+codex mcp add canva --url https://mcp.canva.com/mcp
+codex mcp login canva
+```
+
+- Restart Codex after adding the server, then verify the connection by listing or searching the user's Canva designs before the first edit.
+- Resolve the exact design first from the user's Canva link or by searching designs by name. Read the design text, pages and preview before editing so the change targets the right page and element.
+- Copy the design before editing a master or brand template, and edit the copy. Edit the original only when the user explicitly says to change the original.
+- Run edits as a transaction. Start the editing session, apply the text, image, position, size or color changes, show the preview, and commit only after the user approves or when they already asked for the finished change directly. Cancel the session instead of committing a change the user rejects.
+- Change only what the user named. Keep the locked brand tokens, logo, handle, background and food identity untouched unless the request says otherwise.
+- Create a new poster from the matching brand template when one exists, then fill or edit its fields. Use autofill for batches and single edits for one-off changes.
+- Upload a dish photo to Canva before placing it. When the photo exists only as a local file and the available tools accept public URLs or existing Canva assets only, ask the user to upload it to their Canva asset library first, then continue with that asset.
+- Use background removal on the uploaded dish photo when the layout needs a floating plate, bowl or cup, and use layer separation when a flat reference poster must become editable elements.
+- Export the finished design as PNG or JPG at 1080 x 1350 after the edit is committed, and return the Canva design link plus the exported file or preview.
+- Name the limit plainly when an edit is not available through the tools, such as switching a font or adding a brand new text box, and give the exact manual step in the Canva editor instead of pretending the edit landed.
+- Get explicit approval before deleting or merging pages, publishing a brand template for the whole organization, or overwriting a master design.
+
 ## Check every poster before delivery
 
 - Read every word on the poster aloud against the input fields and fix spelling, price, option names and handle before delivery.

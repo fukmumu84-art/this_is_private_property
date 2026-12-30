@@ -2,6 +2,19 @@
 
 Codex holds the rules and prepares the data. Canva holds the six master designs and renders the posters.
 
+## Connect Codex to Canva MCP
+
+Run once on the machine where Codex runs:
+
+```bash
+codex mcp add canva --url https://mcp.canva.com/mcp
+codex mcp login canva
+```
+
+Sign in to Canva in the browser, restart Codex, then ask Codex to list your Canva designs to verify the connection. The repository `.codex/config.toml` carries the same server entry.
+
+With the connection live, Codex can search and read designs, copy a master, edit text, images, positions and colors in an editing transaction, create designs from brand templates, autofill batches, remove photo backgrounds, separate a flat poster into editable layers, and export PNG or JPG. Masters are copied before editing, previews come before commit when approval is wanted, and page deletion, page merging and brand template publishing need explicit approval.
+
 ## One-time setup in Canva
 
 1. Create six designs at 1080 x 1350 px, one per layout, named `LG-A-ig-breakout`, `LG-B-cream-hero`, `LG-C-drink-split`, `LG-D-green-hero`, `LG-E-ig-popout`, `LG-F-meme-list`.

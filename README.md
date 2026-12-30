@@ -2,7 +2,7 @@
 
 A Codex Agent Skill plus Canva production setup for mass-producing Little Grass style restaurant marketing posters: 1080 x 1350 (4:5) Instagram graphics in a locked cream, deep green and chili red brand system, rotating six layouts.
 
-Codex holds the rules and prepares the batch data. Canva holds the six master designs and renders the posters.
+Codex holds the rules, prepares the batch data and edits designs directly in Canva through the Canva MCP server. Canva holds the six master designs and renders the posters.
 
 ## Layouts
 
@@ -22,6 +22,23 @@ The skill lives at `.agents/skills/little-grass-food-marketing/SKILL.md`, which 
 To use the skill in every project, copy the `little-grass-food-marketing` folder into `$HOME/.agents/skills/`.
 
 For batch production, ask Codex to fill `examples/batch-input.csv`, one row per poster, then run the batch in Canva following `docs/canva-setup.md`.
+
+## Connect Codex to Canva (one time)
+
+This skill edits Canva designs directly, so Codex needs Canva's official MCP server:
+
+```bash
+codex mcp add canva --url https://mcp.canva.com/mcp
+codex mcp login canva
+```
+
+Finish the Canva sign-in in the browser, restart Codex, and verify by asking Codex to list your Canva designs. This repository also ships `.codex/config.toml` with the same server entry for trusted project setups.
+
+Then ask for edits in plain language:
+
+> $little-grass-food-marketing Open my Canva design LG-B-cream-hero, copy it, change the title to NASI GORENG and the variant to Ayam Geprek, swap in the ayam geprek photo from my Canva assets, show me a preview, then export PNG 1080 x 1350.
+
+Codex copies masters before editing, shows a preview before committing when you want approval, and returns the Canva link plus the export. Some edits, such as switching fonts or adding a brand new text box, may still need the Canva editor; the skill tells Codex to say so plainly instead of pretending.
 
 ## Use with Canva
 
