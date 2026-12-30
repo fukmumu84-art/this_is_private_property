@@ -58,6 +58,13 @@ description: Mass-produce Little Grass style 4:5 restaurant marketing posters fr
 - Export and check the first three generated posters against the QA list below before generating or exporting the rest of the batch.
 - Record each finished batch with date, template letter, dish slug and Canva design link or exported filename, so a later revision starts from the same master instead of a copy of a copy.
 
+## Speak the user's language
+
+- Reply in the language the user writes in. This brand's team works in English and Bahasa Indonesia, so default to those two and mix them the way the user does.
+- Write poster copy in Bahasa Indonesia unless the user asks for English, and keep dish names, option names and prices exactly as supplied.
+- Guide setup, sign-in and troubleshooting in the user's language, and translate any error message into plain words before giving the fix.
+- Never switch the conversation or the poster copy to Chinese unless the user explicitly asks for it.
+
 ## Guide first-time setup and Canva sign-in
 
 - Run this onboarding the first time the skill is used, and again whenever Canva tools are missing or a Canva call fails with an authorization error. Guide one step at a time and wait for the user to confirm each step before moving on.

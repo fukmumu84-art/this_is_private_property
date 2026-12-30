@@ -68,4 +68,4 @@ Do not regenerate the whole poster with AI. Cut out the real dish photo, composi
 - High resolution dish photos before cutout
 - The six reference JPGs uploaded into `.agents/skills/little-grass-food-marketing/references/`
 
-See `docs/canva-setup.md` for the Canva workflow, `docs/codex-test-checklist.md` to verify the whole setup on your own Codex, and `docs/使用說明.md` for the Chinese guide.
+See `docs/canva-setup.md` for the Canva workflow, `docs/codex-test-checklist.md` to verify the whole setup on your own Codex, and `README.id.md` for the Bahasa Indonesia guide.
