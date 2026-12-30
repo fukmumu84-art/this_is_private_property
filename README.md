@@ -1,6 +1,8 @@
 # Little Grass Food Marketing Skill
 
-A Claude Agent Skill for mass-producing Little Grass style restaurant marketing posters: 1080 x 1350 (4:5) Instagram graphics in a locked cream, deep green and chili red brand system, rotating six layouts.
+A Codex Agent Skill plus Canva production setup for mass-producing Little Grass style restaurant marketing posters: 1080 x 1350 (4:5) Instagram graphics in a locked cream, deep green and chili red brand system, rotating six layouts.
+
+Codex holds the rules and prepares the batch data. Canva holds the six master designs and renders the posters.
 
 ## Layouts
 
@@ -11,31 +13,28 @@ A Claude Agent Skill for mass-producing Little Grass style restaurant marketing 
 - **E IG post popout** - bowl overflowing a white Instagram post card
 - **F Meme list annotation** - numbered list with the food as item 3, curved arrow labels
 
-Reference images for each layout live in `skills/little-grass-food-marketing/references/`.
+## Use with Codex
 
-## Use with Claude Code
+The skill lives at `.agents/skills/little-grass-food-marketing/SKILL.md`, which is where Codex looks for repository skills. Clone this repository and open Codex inside it, then invoke the skill explicitly:
 
-Clone this repository, then copy the skill folder into your project or personal skills directory:
+> $little-grass-food-marketing Template B, title NASI GORENG, variant Babi Krispi, options: Pilih Sambal, Sambal Embe / Sambal Matah. Prepare the Canva batch row and check it.
 
-```bash
-git clone https://github.com/fukmumu84-art/this_is_private_property.git
-mkdir -p .claude/skills
-cp -r this_is_private_property/skills/little-grass-food-marketing .claude/skills/
-```
+To use the skill in every project, copy the `little-grass-food-marketing` folder into `$HOME/.agents/skills/`.
 
-Then ask Claude, for example:
+For batch production, ask Codex to fill `examples/batch-input.csv`, one row per poster, then run the batch in Canva following `docs/canva-setup.md`.
 
-> Use the little-grass-food-marketing skill. Template B, photo at photos/nasi-goreng.jpg, title NASI GORENG, variant Babi Krispi, options: Pilih Sambal, Sambal Embe / Sambal Matah.
+## Use with Canva
 
-For batch production, fill one row per poster following `examples/batch-input.csv` and hand Claude the table plus the photos.
+1. Build the six master designs in Canva at 1080 x 1350 and publish each as a brand template.
+2. Tag replaceable elements as data fields with the exact names in `docs/canva-setup.md` (`TITLE`, `VARIANT`, `PRICE`, `OPTIONS`, `DESCRIPTION`, `HOOK`, `LABEL_1`, `LABEL_2`, `DISH_IMAGE`).
+3. Run Bulk Create with the CSV Codex prepared, or automate with the Canva Autofill API or a Canva MCP connection when available.
+4. Check the first three posters, then export PNG or JPG at 1080 x 1350.
 
-## Use with claude.ai
-
-Point Claude at `skills/little-grass-food-marketing/SKILL.md` in this repository and ask it to follow the skill, or download the skill folder and upload it where your Claude plan supports custom skills.
+Brand templates and Autofill need Canva Pro, Teams or Enterprise. Image data fields accept uploaded Canva assets only, so upload each cut-out dish photo before filling.
 
 ## Core production rule
 
-Do not regenerate the whole poster with AI. Cut out the real dish photo, composite it over the template background, typeset the text for real, and paste the original logo file. Reserve AI generation for background texture or scene extension only, away from text, logo and the dish itself. This keeps dish names, prices, the logo and the food exact across a batch.
+Do not regenerate the whole poster with AI. Cut out the real dish photo, composite it over the template background in Canva, typeset the text for real, and paste the original logo file. Reserve AI generation for background texture or scene extension only, away from text, logo and the dish itself. This keeps dish names, prices, the logo and the food exact across a batch.
 
 ## Brand tokens
 
@@ -50,5 +49,6 @@ Do not regenerate the whole poster with AI. Cut out the real dish photo, composi
 - Original logo file (transparent PNG or SVG)
 - Original font files, if exact type matching matters
 - High resolution dish photos before cutout
+- The six reference JPGs uploaded into `.agents/skills/little-grass-food-marketing/references/`
 
-See `docs/使用說明.md` for the Chinese guide.
+See `docs/canva-setup.md` for the Canva workflow and `docs/使用說明.md` for the Chinese guide.
